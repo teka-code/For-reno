@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffe5ef" />
+  <title>For Reno 💗</title>
+  <style>
+    :root {
+      --pink: #ff5f9e;
+      --deep: #d63378;
+      --soft: #fff2f7;
+      --ink: #74344f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow: hidden;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 15% 18%, rgba(255,255,255,.95) 0 2px, transparent 3px),
+        radial-gradient(circle at 80% 24%, rgba(255,255,255,.8) 0 2px, transparent 3px),
+        linear-gradient(140deg, #fff6fa 0%, #ffe0ec 48%, #ffd1e3 100%);
+      background-size: 70px 70px, 92px 92px, auto;
+    }
+    .glow {
+      position: fixed; width: 280px; height: 280px; border-radius: 50%;
+      background: rgba(255,255,255,.45); filter: blur(45px); pointer-events: none;
+    }
+    .glow.one { top: -100px; right: -80px; }
+    .glow.two { bottom: -120px; left: -60px; }
+    .screen {
+      position: relative; z-index: 1; min-height: 100vh; width: 100%;
+      display: flex; align-items: center; justify-content: center;
+      padding: 24px 16px; text-align: center;
+    }
+    .scene { width: min(100%, 620px); display: none; animation: appear .7s ease both; }
+    .scene.active { display: block; }
+    @keyframes appear { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+    .intro-heart { font-size: 48px; margin-bottom: 14px; animation: beat 1.2s infinite; }
+    @keyframes beat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.13); } }
+    .intro-text {
+      min-height: 112px; display: flex; align-items: center; justify-content: center;
+      font-size: clamp(23px, 5.2vw, 34px); font-weight: 800; line-height: 1.8;
+      color: #9b3f68; text-shadow: 0 2px 12px rgba(255,255,255,.8);
+    }
+    .cursor { display: inline-block; width: 2px; height: 1.15em; background: var(--pink); margin-right: 3px; vertical-align: middle; animation: blink .7s steps(2) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .hint { color: #b56b88; margin-top: 10px; font-size: 14px; }
+    button { font: inherit; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .main-btn {
+      margin-top: 22px; padding: 13px 30px; border-radius: 999px;
+      color: white; font-size: 19px; font-weight: 800;
+      background: linear-gradient(135deg, #ff83b2, #ed4f91);
+      box-shadow: 0 10px 25px rgba(218, 66, 128, .25);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .main-btn:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(218,66,128,.32); }
+    .main-btn:active { transform: scale(.97); }
+    #heartStage { position: relative; width: min(92vw, 470px); height: min(82vw, 420px); margin: 0 auto; }
+    #particleHeart { position: absolute; inset: 0; }
+    .particle {
+      position: absolute; left: 50%; top: 50%; width: var(--s); height: var(--s);
+      border-radius: 50%; background: var(--c); opacity: 0;
+      box-shadow: 0 0 5px rgba(255, 75, 145, .3);
+      transform: translate(-50%, -50%) scale(.2);
+      transition: left 1.65s cubic-bezier(.18,.78,.22,1), top 1.65s cubic-bezier(.18,.78,.22,1), opacity .8s ease, transform 1.2s ease;
+    }
+    .particle.formed { opacity: .96; transform: translate(-50%, -50%) scale(1); }
+    .heart-words {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      direction: ltr; color: #fff; font-weight: 900; font-size: clamp(23px, 6vw, 35px);
+      letter-spacing: 1px; text-shadow: 0 2px 8px rgba(193, 43, 105, .45);
+      opacity: 0; transform: scale(.7); transition: opacity .8s ease 1.05s, transform .8s ease 1.05s;
+      pointer-events: none;
+    }
+    .heart-words.show { opacity: 1; transform: scale(1); }
+    .heart-caption { margin-top: -3px; color: #b34d79; font-size: 16px; }
+    #envelopeScene { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; opacity: 0; pointer-events: none; transform: translateY(25px) scale(.92); transition: opacity .8s ease, transform .8s ease; }
+    #envelopeScene.show { opacity: 1; pointer-events: auto; transform: none; }
+    .envelope-button { background: transparent; padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 10px; border-radius: 22px; }
+    .envelope-button:focus-visible { outline: 3px solid rgba(214, 78, 135, .55); outline-offset: 7px; }
+    .envelope {
+      position: relative; width: min(68vw, 280px); height: min(44vw, 178px); min-height: 125px;
+      border-radius: 13px; background: linear-gradient(145deg, #fff, #ffd6e6);
+      box-shadow: 0 17px 40px rgba(173, 61, 111, .2); overflow: hidden;
+      border: 1px solid rgba(255,255,255,.9);
+    }
+    .envelope:before, .envelope:after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+    }
+    .envelope:before { z-index: 1; background: linear-gradient(33deg, transparent 49.5%, #f7b4ce 50%, transparent 50.6%), linear-gradient(-33deg, transparent 49.5%, #f7b4ce 50%, transparent 50.6%); }
+    .envelope:after { z-index: 2; clip-path: polygon(0 0, 50% 57%, 100% 0); background: linear-gradient(145deg, #ffeaf2, #ffc4dc); border-bottom: 1px solid #f4acc9; }
+    .seal { position: absolute; z-index: 3; left: 50%; top: 50%; transform: translate(-50%,-50%); font-size: 48px; filter: drop-shadow(0 3px 5px rgba(199,51,112,.25)); animation: beat 1.2s infinite; }
+    .envelope-label {
+      display: inline-block; margin-top: 4px; padding: 8px 18px;
+      color: #fff; background: #111; border: 1px solid #000;
+      border-radius: 6px; font-size: 14px; font-weight: 800;
+      letter-spacing: .2px; box-shadow: 0 5px 12px rgba(0,0,0,.2);
+      transition: transform .2s, background .2s;
+    }
+    .envelope-button:hover .envelope-label { background: #292929; transform: translateY(-2px); }
+    .envelope-button:active .envelope-label { transform: scale(.96); }
+    #letterScene { width: min(100%, 560px); }
+    .letter-card {
+      position: relative; padding: clamp(22px, 5vw, 36px) clamp(18px, 5vw, 38px);
+      border: 1px solid rgba(255,255,255,.9); border-radius: 24px;
+      background: rgba(255,255,255,.83); box-shadow: 0 20px 55px rgba(165, 65, 111, .16);
+      backdrop-filter: blur(8px);
+    }
+    .letter-title { font-size: 26px; margin: 0 0 17px; color: #d64e87; }
+    .letter-lines { font-size: clamp(17px, 4.2vw, 21px); line-height: 2.05; font-weight: 650; color: #81435d; }
+    .letter-line { min-height: 1.8em; opacity: 0; transform: translateY(8px); transition: opacity .55s ease, transform .55s ease; }
+    .letter-line.show { opacity: 1; transform: none; }
+    .signature { margin-top: 17px; font-size: 28px; animation: beat 1.3s infinite; }
+    .tiny { position: fixed; bottom: 12px; left: 0; right: 0; text-align: center; font-size: 11px; color: rgba(151,75,109,.5); pointer-events: none; }
+    @media (prefers-reduced-motion: reduce) { *, *:before, *:after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="glow one"></div><div class="glow two"></div>
+  <main class="screen">
+    <section id="introScene" class="scene active">
+      <div class="intro-heart">💗</div>
+      <div class="intro-text"><span id="typedIntro"></span><span class="cursor"></span></div>
+      <div class="hint">رسالة صغيرة من قلبي ليكي 🥹</div>
+      <button id="startButton" class="main-btn" hidden>دوسي هنا 💕</button>
+    </section>
+
+    <section id="heartScene" class="scene">
+      <div id="heartStage">
+        <div id="particleHeart"></div>
+        <div id="heartWords" class="heart-words">I LOVE U RENO</div>
+      </div>
+      <div class="heart-caption">كل نقطة هنا بتقولك إنك غالية عندي 💗</div>
+      <div id="envelopeScene">
+        <button id="openLetterButton" class="envelope-button" aria-label="افتحي الظرف لعرض الرسالة" title="افتحي الظرف">
+          <span class="envelope"><span class="seal">💗</span></span>
+          <span class="envelope-label">افتحي الظرف</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="letterScene" class="scene">
+      <div class="letter-card">
+        <h1 class="letter-title">من قلبي ليكي يا Reno 💗</h1>
+        <div id="letterLines" class="letter-lines">
+          <div class="letter-line">أنا عارف إني مقصر معاكي موت 🥺</div>
+          <div class="letter-line">بس بجد أنا مبسوط إنك معايا وواقفة جنبي، ووجودك فارق معايا أكتر ما تتخيلي ❤️</div>
+          <div class="letter-line">ربنا يخليكي ليا، وتفضلي معايا على طول يا أجمل حاجة في أيامي 🤍</div>
+          <div class="letter-line" dir="ltr">Happy 3rd of December 💞</div>
+          <div class="letter-line" dir="ltr">Happy every day you're with me ✨</div>
+          <div class="letter-line" dir="ltr">I love you, Reno 🫶🏻</div>
+        </div>
+        <div class="signature">💗 💗 💗</div>
+      </div>
+    </section>
+  </main>
+  <div class="tiny">made with love ♡</div>
+
+  <script>
+    const intro = 'أنا عارف إني مقصر معاكي... ودي حاجة بسيطة ليكي 💗';
+    const typedIntro = document.getElementById('typedIntro');
+    const startButton = document.getElementById('startButton');
+    const introScene = document.getElementById('introScene');
+    const heartScene = document.getElementById('heartScene');
+    const letterScene = document.getElementById('letterScene');
+    const particleHeart = document.getElementById('particleHeart');
+    const heartWords = document.getElementById('heartWords');
+    const envelopeScene = document.getElementById('envelopeScene');
+    const openLetterButton = document.getElementById('openLetterButton');
+
+    let charIndex = 0;
+    function typeIntro() {
+      if (charIndex < intro.length) {
+        typedIntro.textContent += intro.charAt(charIndex++);
+        setTimeout(typeIntro, intro.charAt(charIndex - 1) === ' ' ? 45 : 78);
+      } else {
+        document.querySelector('.cursor').style.display = 'none';
+        startButton.hidden = false;
+        startButton.animate([{opacity:0, transform:'translateY(8px)'},{opacity:1, transform:'translateY(0)'}], {duration:650, fill:'both'});
+      }
+    }
+    setTimeout(typeIntro, 500);
+
+    function random(min, max) { return Math.random() * (max - min) + min; }
+    function pointInsideHeart(x, y) {
+      const v = Math.pow(x*x + y*y - 1, 3) - x*x*y*y*y;
+      return v <= 0;
+    }
+    function buildHeart() {
+      const total = 1750;
+      const stage = document.getElementById('heartStage');
+      const w = stage.clientWidth;
+      const h = stage.clientHeight;
+      const scale = Math.min(w / 3.0, h / 2.65);
+      const fragment = document.createDocumentFragment();
+      const colors = ['#ff4f98', '#ff6eaa', '#ff8cba', '#f94891', '#ffa4c9', '#ee4389'];
+      const points = [];
+      while (points.length < total) {
+        const x = random(-1.28, 1.28);
+        const y = random(-1.18, 1.12);
+        if (pointInsideHeart(x, y)) points.push({x,y});
+      }
+      points.forEach((p) => {
+        const dot = document.createElement('i');
+        dot.className = 'particle';
+        const targetX = w/2 + p.x * scale;
+        const targetY = h/2 - p.y * scale;
+        const size = random(1.45, 2.85);
+        dot.style.setProperty('--s', size + 'px');
+        dot.style.setProperty('--c', colors[Math.floor(Math.random()*colors.length)]);
+        dot.style.left = random(0,w) + 'px';
+        dot.style.top = random(0,h) + 'px';
+        dot.dataset.x = targetX;
+        dot.dataset.y = targetY;
+        dot.style.transitionDelay = random(0, 420) + 'ms';
+        fragment.appendChild(dot);
+      });
+      particleHeart.appendChild(fragment);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        particleHeart.querySelectorAll('.particle').forEach(dot => {
+          dot.style.left = dot.dataset.x + 'px';
+          dot.style.top = dot.dataset.y + 'px';
+          dot.classList.add('formed');
+        });
+        setTimeout(() => heartWords.classList.add('show'), 850);
+      }));
+    }
+
+    startButton.addEventListener('click', () => {
+      introScene.classList.remove('active');
+      heartScene.classList.add('active');
+      buildHeart();
+      setTimeout(() => envelopeScene.classList.add('show'), 4000);
+    });
+
+    openLetterButton.addEventListener('click', () => {
+      heartScene.classList.remove('active');
+      letterScene.classList.add('active');
+      const lines = [...document.querySelectorAll('.letter-line')];
+      lines.forEach((line, index) => setTimeout(() => line.classList.add('show'), 550 + index * 1050));
+    });
+  </script>
+</body>
+</html>
